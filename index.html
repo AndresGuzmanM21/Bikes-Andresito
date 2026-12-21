@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bikes Andresito - Taller de mecánica especializada. Mantenimiento total con desarme completo pieza por pieza para MTB y ruta. Soacha y Bogotá." />
+  <title>Bikes Andresito | Mantenimiento Total de Bicicletas - Desarme Pieza por Pieza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0a0908;
+      --bg-section: #0f0d0c;
+      --bg-card: #161311;
+      --bg-card-hover: #1d1815;
+      --orange: #ff5a1f;
+      --orange-bright: #ff8c1a;
+      --orange-dark: #d93f00;
+      --red: #e50914;
+      --text-main: #f5f2f0;
+      --text-muted: #a8a29e;
+      --border: #2a2523;
+      --whatsapp: #25d366;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .logo-text { font-family: 'Montserrat', sans-serif; }
+
+    img { max-width: 100%; }
+
+    /* ===== Header ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 9, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--orange);
+      box-shadow: 0 0 12px rgba(255, 90, 31, 0.45);
+    }
+
+    .logo-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .logo-text span { color: var(--orange); }
+
+    .logo-text small {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text-main); }
+
+    .btn-nav {
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #fff !important;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(255, 90, 31, 0.3);
+    }
+
+    .btn-nav:hover { filter: brightness(1.1); }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-size: 1.3rem;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: 9rem 1.25rem 5rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, rgba(255, 90, 31, 0.20), transparent 55%),
+        radial-gradient(ellipse at bottom left, rgba(229, 9, 20, 0.10), transparent 50%),
+        var(--bg-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-logo {
+      width: clamp(150px, 22vw, 220px);
+      height: clamp(150px, 22vw, 220px);
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1.75rem;
+      display: block;
+      border: 3px solid rgba(255, 90, 31, 0.6);
+      box-shadow: 0 0 45px rgba(255, 90, 31, 0.4), 0 0 90px rgba(255, 90, 31, 0.15);
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 35px rgba(255, 90, 31, 0.30), 0 0 70px rgba(255, 90, 31, 0.10); }
+      to   { box-shadow: 0 0 55px rgba(255, 140, 26, 0.55), 0 0 110px rgba(255, 90, 31, 0.22); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(255, 90, 31, 0.55);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--orange-bright);
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(255, 90, 31, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      max-width: 880px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--orange-bright), var(--red));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 660px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.97rem;
+      transition: transform 0.15s, filter 0.2s, border-color 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 90, 31, 0.35);
+    }
+
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--orange); }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .stat span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ===== Sections ===== */
+    section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 4.5rem 1.25rem;
+    }
+
+    .section-alt { background: var(--bg-section); max-width: 100%; }
+
+    .section-alt > .inner { max-width: 1160px; margin: 0 auto; }
+
+    .section-header { text-align: center; margin-bottom: 3rem; }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header h2 span {
+      background: linear-gradient(90deg, var(--orange-bright), var(--red));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ===== Servicios ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: var(--orange);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .card.featured {
+      border-color: rgba(255, 90, 31, 0.55);
+      background: linear-gradient(160deg, rgba(255, 90, 31, 0.10), var(--bg-card) 55%);
+      grid-column: span 1;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .card ul { list-style: none; margin-bottom: 1.25rem; }
+
+    .card ul li {
+      font-size: 0.88rem;
+      color: #ddd6d1;
+      padding: 0.28rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "🔥";
+      position: absolute;
+      left: 0;
+      font-size: 0.7rem;
+      top: 0.45rem;
+    }
+
+    .card-link {
+      color: var(--orange-bright);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .card-link:hover { text-decoration: underline; }
+
+    /* ===== Proceso ===== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .step {
+      background: var(--bg-card);
+      border-left: 3px solid var(--orange);
+      padding: 1.35rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      transition: transform 0.2s;
+    }
+
+    .step:hover { transform: translateX(4px); }
+
+    .step-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 0.35rem;
+    }
+
+    .step h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+
+    .step p { color: var(--text-muted); font-size: 0.88rem; }
+
+    /* ===== Por qué nosotros ===== */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .why-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .why-item:hover { border-color: var(--orange); }
+
+    .why-item .emoji { font-size: 2rem; margin-bottom: 0.6rem; }
+
+    .why-item h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+
+    .why-item p { color: var(--text-muted); font-size: 0.88rem; }
+
+    /* ===== Garantía ===== */
+    .guarantee {
+      background: linear-gradient(135deg, rgba(255, 90, 31, 0.14), rgba(10, 9, 8, 0.9));
+      border: 1px solid rgba(255, 90, 31, 0.4);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+
+    .guarantee h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+
+    .guarantee p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* ===== Testimonios ===== */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .testimonial {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .testimonial .stars { color: var(--orange-bright); margin-bottom: 0.75rem; letter-spacing: 2px; }
+
+    .testimonial p { color: #ddd6d1; font-size: 0.93rem; font-style: italic; margin-bottom: 1rem; }
+
+    .testimonial footer {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      border: none;
+      padding: 0;
+      text-align: left;
+      background: none;
+    }
+
+    .testimonial footer span { color: var(--orange); display: block; font-weight: 400; font-size: 0.8rem; }
+
+    /* ===== Cotizador ===== */
+    .quote-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #e8e2de;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: #0d0b0a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.9rem;
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-section);
+      padding: 3rem 1.25rem 2rem;
+      text-align: center;
+    }
+
+    .site-footer .brand { justify-content: center; display: inline-flex; margin-bottom: 1rem; }
+
+    .site-footer .brand img { width: 64px; height: 64px; }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--orange); }
+
+    .footer-contact {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-contact a { color: var(--orange-bright); text-decoration: none; font-weight: 600; }
+
+    .copyright { color: #6b6560; font-size: 0.78rem; }
+
+    /* ===== WhatsApp flotante ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 0.85rem 1.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .wa-float:hover { transform: scale(1.06); }
+
+    /* ===== Mobile ===== */
+    @media (max-width: 820px) {
+      .menu-toggle { display: block; }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 71px;
+        left: 0;
+        width: 100%;
+        background: #0d0b0a;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+        gap: 0.5rem;
+      }
+
+      nav ul.active { display: flex; }
+
+      nav ul li a { display: block; padding: 0.6rem 1.25rem; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .hero { padding-top: 7.5rem; }
+
+      .quote-box { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand">
+        <img src="logo.jpg" alt="Logo Bikes Andresito" />
+        <span class="logo-text">Bikes <span>Andresito</span><small>Taller de Bicicletas</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav>
+        <ul id="navLinks">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#cotizar" class="btn-nav">Cotizar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero" id="inicio">
+    <img src="logo.jpg" alt="Bikes Andresito - Logo" class="hero-logo" />
+    <div class="hero-badge">Mantenimiento Total • Soacha y Bogotá</div>
+    <h1>Tu bici desarmada <span>pieza por pieza</span> y lista como nueva</h1>
+    <p>En Bikes Andresito hacemos mantenimiento personalizado con desarme completo: sacamos cada componente, lo limpiamos, lo revisamos a detalle y la armamos de nuevo con torque exacto. Cero piezas escondidas, cero atajos.</p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/573053654031?text=Hola%20Bikes%20Andresito%2C%20quiero%20agendar%20un%20mantenimiento%20total%20para%20mi%20bicicleta." target="_blank" class="btn btn-primary">📲 Agendar por WhatsApp</a>
+      <a href="#servicios" class="btn btn-secondary">Ver servicios</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>100%</strong><span>Desarme pieza por pieza</span></div>
+      <div class="stat"><strong>Torque</strong><span>Tornillos con torquímetro</span></div>
+      <div class="stat"><strong>Claro</strong><span>Cotización antes de empezar</span></div>
+    </div>
+  </div>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <div class="section-header">
+      <h2>Servicios de <span>Taller</span></h2>
+      <p>Cada servicio se cotiza según el estado real de tu bicicleta. Empezamos con diagnóstico y checklist de recepción antes de tocar cualquier pieza.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card featured">
+        <span class="card-icon">🛠️</span>
+        <span class="card-tag">Más solicitado</span>
+        <h3>Mantenimiento Total (Desarme Completo)</h3>
+        <p>El servicio insignia del taller: desmontamos tu bici completa componente por componente para una limpieza y revisión de fondo real.</p>
+        <ul>
+          <li>Desarme total: transmisión, frenos, dirección, centro y manzanas</li>
+          <li>Limpieza profunda de cada pieza y chassis</li>
+          <li>Revisión de desgaste y cambio de rodamientos si aplica</li>
+          <li>Rearme con torque de fábrica y lubricación específica</li>
+          <li>Prueba de rodaje y entrega impecable</li>
+        </ul>
+        <a href="https://wa.me/573053654031?text=Hola%2C%20quiero%20cotizar%20el%20Mantenimiento%20Total%20(desarme%20completo)." target="_blank" class="card-link">Cotizar este servicio →</a>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">⚙️</span>
+        <span class="card-tag">Transmisión</span>
+        <h3>Ajuste de Cambios 1x11 / 1x12</h3>
+        <p>Sincronización fina para eliminar saltos de cadena y ruidos en subidas exigentes.</p>
+        <ul>
+          <li>Alineación de pata de cambio</li>
+          <li>Medición de desgaste de cadena</li>
+          <li>Lubricación y limpieza de roldanas</li>
+        </ul>
+        <a href="https://wa.me/573053654031?text=Hola%2C%20quiero%20cotizar%20ajuste%20de%20transmisi%C3%B3n." target="_blank" class="card-link">Cotizar este servicio →</a>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🛑</span>
+        <span class="card-tag">Frenado</span>
+        <h3>Purga de Frenos Hidráulicos</h3>
+        <p>Recupera potencia y tacto firme con sangrado limpio y sin burbujas.</p>
+        <ul>
+          <li>Purga con aceite mineral o DOT</li>
+          <li>Centrado de mordazas y rotores</li>
+          <li>Cambio de pastillas y discos</li>
+        </ul>
+        <a href="https://wa.me/573053654031?text=Hola%2C%20quiero%20cotizar%20purga%20de%20frenos%20hidr%C3%A1ulicos." target="_blank" class="card-link">Cotizar este servicio →</a>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🔧</span>
+        <span class="card-tag">Suspensión y Centro</span>
+        <h3>Service de Centro y Dirección</h3>
+        <p>Revisión de rulemanes de dirección y centro para que la bici responda como el primer día.</p>
+        <ul>
+          <li>Cambio de rodamientos y retenedores</li>
+          <li>Ajuste de precarga de dirección</li>
+          <li>Revisión de buje y manzanas</li>
+        </ul>
+        <a href="https://wa.me/573053654031?text=Hola%2C%20quiero%20cotizar%20service%20de%20centro%20y%20direcci%C3%B3n." target="_blank" class="card-link">Cotizar este servicio →</a>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🚀</span>
+        <span class="card-tag">Upgrades</span>
+        <h3>Armado y Mejora de Componentes</h3>
+        <p>Instalación técnica de piezas nuevas para bajar peso y mejorar rendimiento.</p>
+        <ul>
+          <li>Cambio de grupo, roldanas o tensor</li>
+          <li>Instalación de bielas y ejes</li>
+          <li>Acompañamiento en selección de piezas</li>
+        </ul>
+        <a href="https://wa.me/573053654031?text=Hola%2C%20quiero%20cotizar%20instalaci%C3%B3n%20de%20componentes." target="_blank" class="card-link">Cotizar este servicio →</a>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">✨</span>
+        <span class="card-tag">Estética</span>
+        <h3>Limpieza y Restauración</h3>
+        <p>Tu bici luciendo como nueva, con desengrase profundo de chasis y componentes.</p>
+        <ul>
+          <li>Lavado y desengrase completo</li>
+          <li>Pulido de cuadro y componentes</li>
+          <li>Protección y encerado</li>
+        </ul>
+        <a href="https://wa.me/573053654031?text=Hola%2C%20quiero%20cotizar%20limpieza%20y%20restauraci%C3%B3n." target="_blank" class="card-link">Cotizar este servicio →</a>
+      </div>
+    </div>
+
+    <div class="guarantee">
+      <h3>🛡️ Garantía y Recepción Transparente</h3>
+      <p>Cada bicicleta ingresa con checklist visual de estado y presupuesto aprobado por WhatsApp. <strong>No reemplazamos piezas sin tu autorización previa</strong>, y el trabajo queda garantizado. Así de simple.</p>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section id="proceso" class="section-alt">
+    <div class="inner">
+      <div class="section-header">
+        <h2>¿Cómo <span>Trabajamos?</span></h2>
+        <p>Sin sorpresas en la factura y con atención directa del mecánico.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Diagnóstico</h3>
+          <p>Nos escribes por WhatsApp con el modelo de tu bici y el servicio que necesitas. Recibimos tu bici con checklist de estado.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Cotización Clara</h3>
+          <p>Te enviamos el presupuesto aprobado antes de intervenir. Nada se cambia sin tu visto bueno.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Desarme Total</h3>
+          <p>Separamos tu bici componente por componente: transmisión, frenos, dirección, centro, manzanas y más.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Limpieza y Revisión</h3>
+          <p>Cada pieza se limpia, se revisa desgaste y se repone lo necesario con herramientas y grasa específica.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <h3>Entrega Lista</h3>
+          <p>Rearme con torque exacto, prueba de frenos y cambios, y entrega limpia lista para rodar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nosotros -->
+  <section id="nosotros">
+    <div class="section-header">
+      <h2>¿Por qué <span>Bikes Andresito?</span></h2>
+      <p>Un taller pequeño que trata cada bicicleta como si fuera suya.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="emoji">🔍</div>
+        <h3>Revisión de fondo</h3>
+        <p>No solo ajustamos: desarmamos y revisamos cada pieza para encontrar fallas antes de que aparezcan.</p>
+      </div>
+      <div class="why-item">
+        <div class="emoji">📋</div>
+        <h3>Presupuesto primero</h3>
+        <p>Cotizamos antes de empezar y te avisamos si aparece algo extra durante el trabajo.</p>
+      </div>
+      <div class="why-item">
+        <div class="emoji">⚡</div>
+        <h3>Torque profesional</h3>
+        <p>Tornillos apretados con torquímetro al valor recomendado. Ni un poco de más, ni un poco de menos.</p>
+      </div>
+      <div class="why-item">
+        <div class="emoji">🤝</div>
+        <h3>Atención directa</h3>
+        <p>Hablas con el mecánico que trabaja tu bici, sin intermediarios ni cadenas de mensajes perdidos.</p>
+      </div>
+    </div>
+
+    <div class="guarantee">
+      <h3>📍 Soacha y Bogotá</h3>
+      <p>Agenda tu mantenimiento total por WhatsApp, deja tu bicicleta y recíbela lista para la trocha o la carretera.</p>
+    </div>
+  </section>
+
+  <!-- Opiniones -->
+  <section id="opiniones" class="section-alt">
+    <div class="inner">
+      <div class="section-header">
+        <h2>Lo que dicen <span>nuestros clientes</span></h2>
+        <p>Bicicletas que salieron del taller como nuevas.</p>
+      </div>
+
+      <div class="testimonials">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Mi MTB tenía ruidos raros y los cambios no entraban. La desarmaron toda, la limpiaron a detalle y quedó silenciosa como nueva. Súper recomendados."</p>
+          <footer>Cliente MTB <span>Soacha</span></footer>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Me cotizaron antes de empezar y al final el precio fue exactamente el mismo. Se nota el orden y el profesionalismo en cada pieza."</p>
+          <footer>Cliente Ruta <span>Bogotá</span></footer>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"El mantenimiento total valió cada peso: frenos que muerden de nuevo y una limpieza que no había visto en ningún otro taller."</p>
+          <footer>Cliente Trail <span>Cundinamarca</span></footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cotizador -->
+  <section id="cotizar">
+    <div class="section-header">
+      <h2>Agenda tu <span>Mantenimiento</span></h2>
+      <p>Llena estos datos rápidos y el mensaje se abrirá listo en tu WhatsApp.</p>
+    </div>
+
+    <div class="quote-box">
+      <form id="quoteForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="bike">Bicicleta</label>
+            <input type="text" id="bike" name="bike" placeholder="Marca y modelo (ej: GT Agressor)" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service">Servicio</label>
+            <select id="service" name="service" required>
+              <option value="">Selecciona un servicio</option>
+              <option>Mantenimiento Total (Desarme Completo)</option>
+              <option>Ajuste de Transmisión</option>
+              <option>Purga de Frenos Hidráulicos</option>
+              <option>Service de Centro y Dirección</option>
+              <option>Instalación de Componentes</option>
+              <option>Limpieza y Restauración</option>
+              <option>Otro / No estoy seguro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="city">Ciudad</label>
+            <input type="text" id="city" name="city" placeholder="Soacha, Bogotá..." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="details">Cuéntanos el estado de tu bici</label>
+          <textarea id="details" name="details" rows="4" placeholder="Describe ruidos, fallas o lo que necesitas..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">📲 Enviar por WhatsApp</button>
+        <p class="form-note">Se abrirá WhatsApp con tu solicitud lista para enviar. Sin compromiso.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <a href="#inicio" class="brand">
+      <img src="logo.jpg" alt="Logo Bikes Andresito" />
+      <span class="logo-text">Bikes <span>Andresito</span><small>Taller de Bicicletas</small></span>
+    </a>
+    <ul class="footer-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#cotizar">Cotizar</a></li>
+    </ul>
+    <p class="footer-contact">
+      📍 Soacha y Bogotá, Colombia ·
+      📲 <a href="https://wa.me/573053654031" target="_blank">+57 305 365 4031</a>
+    </p>
+    <p class="copyright">© <span id="year"></span> Bikes Andresito. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/573053654031?text=Hola%20Bikes%20Andresito%2C%20quiero%20informaci%C3%B3n%20sobre%20mantenimiento%20de%20mi%20bicicleta." target="_blank" class="wa-float">💬 WhatsApp</a>
+
+  <script>
+    // Menú móvil
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('active'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('active')));
+
+    // Año del copyright
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Formulario → WhatsApp
+    const form = document.getElementById('quoteForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const bike = document.getElementById('bike').value.trim();
+      const service = document.getElementById('service').value;
+      const city = document.getElementById('city').value.trim();
+      const details = document.getElementById('details').value.trim();
+
+      let msg = `Hola Bikes Andresito, quiero agendar un servicio.%0A%0A`;
+      msg += `👤 Nombre: ${encodeURIComponent(name)}%0A`;
+      msg += `🚲 Bicicleta: ${encodeURIComponent(bike)}%0A`;
+      msg += `🔧 Servicio: ${encodeURIComponent(service)}%0A`;
+      if (city) msg += `📍 Ciudad: ${encodeURIComponent(city)}%0A`;
+      if (details) msg += `📝 Detalles: ${encodeURIComponent(details)}`;
+
+      window.open(`https://wa.me/573053654031?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
